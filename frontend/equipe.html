@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipe MMA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="brand"><h2>Momentum Punch</h2></div>
+        <div class="sap-badge"><div class="sap-icon">SAP</div><div class="sap-text">Sentiment Alpha<br>Portfolio</div></div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-border-all"></i> Análise Geral</a>
+            <a href="robo.html" class="nav-item"><i class="fa-solid fa-robot"></i> Nosso Robô</a>
+            <a href="relatorio.html" class="nav-item"><i class="fa-solid fa-chart-simple"></i> Relatório</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="team-btn" onclick="window.location.href='equipe.html'" style="background-color: transparent; border: 2px solid var(--primary-container);">Equipe MMA</button>
+            <p class="event-text">Itaú Asset Desafio<br>Quant AI 2026</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="spacer"></div>
+            <div class="user-actions">
+                <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                <button class="icon-btn"><i class="fa-solid fa-gear"></i></button>
+                <div class="user-avatar">ML</div>
+            </div>
+        </header>
+
+        <div class="dashboard-header">
+            <h1>Equipe MMA</h1>
+            <p>Os desenvolvedores por trás do Momentum Punch</p>
+        </div>
+
+        <div class="bento-grid">
+            <div class="card team-card">
+                <div class="team-avatar">M</div>
+                <h3>Maria Luiza Benevides</h3>
+                <span class="label-mono text-primary" style="margin-bottom: 15px;">UX Design & Front-end</span>
+                <p class="body-text">Responsável por desenhar a experiência do usuário no Figma, estruturar a arquitetura visual da interface usando o framework do design system e desenvolver o front-end em HTML, CSS e JS puro para integrar com a API.</p>
+                <div class="card-footer" style="margin-top: auto;">
+                    <a href="https://instagram.com/malu.codess" target="_blank" class="link-btn"><i class="fa-brands fa-instagram"></i> @malu.codess</a>
+                    <a href="https://tiktok.com/@malu.codess" target="_blank" class="link-btn"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+                </div>
+            </div>
+
+            <div class="card team-card">
+                <div class="team-avatar">M</div>
+                <h3>Matheus</h3>
+                <span class="label-mono text-primary" style="margin-bottom: 15px;">Engenharia Quantitativa</span>
+                <p class="body-text">Desenvolvimento da pipeline de otimização de portfólio, integração com a biblioteca CVXPY e estruturação do modelo matemático de fronteira eficiente de Markowitz.</p>
+            </div>
+
+            <div class="card team-card">
+                <div class="team-avatar">A</div>
+                <h3>Ana</h3>
+                <span class="label-mono text-primary" style="margin-bottom: 15px;">Dados & Backend</span>
+                <p class="body-text">Construção dos coletores de dados (Bacen, GDELT, RSS) e orquestração do pipeline em Python utilizando FastAPI para alimentar o front-end.</p>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

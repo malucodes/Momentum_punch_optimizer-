@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momentum Punch</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fontes do Design System -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <!-- Ícones (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-container">
+    <!-- BARRA LATERAL (SIDEBAR) -->
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>Momentum Punch</h2>
+        </div>
+
+        <div class="sap-badge">
+            <div class="sap-icon">SAP</div>
+            <div class="sap-text">Sentiment Alpha<br>Portfolio</div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item active">
+                <i class="fa-solid fa-border-all"></i> Análise Geral
+            </a>
+            <a href="robo.html" class="nav-item">
+                <i class="fa-solid fa-robot"></i> Nosso Robô
+            </a>
+            <a href="relatorio.html" class="nav-item">
+                <i class="fa-solid fa-chart-simple"></i> Relatório
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button onclick="window.location.href='equipe.html'" class="team-btn">Equipe MMA</button>
+            <p class="event-text">Itaú Asset Desafio<br>Quant AI 2026</p>
+        </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="spacer"></div>
+            <div class="user-actions">
+                <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                <button class="icon-btn"><i class="fa-solid fa-gear"></i></button>
+                <div class="user-avatar">ML</div>
+            </div>
+        </header>
+
+        <!-- CABEÇALHO DO DASHBOARD -->
+        <div class="dashboard-header">
+            <h1 id="page-title">Análise Geral <span id="current-date">--/--/----</span></h1>
+            <p>Veja como está o humor do mercado em tempo real</p>
+        </div>
+
+        <!-- GRID DE CONTEÚDO (BENTO BOX) -->
+        <div class="bento-grid">
+
+            <!-- GRÁFICO 1: Sentimento (Ocupa 2 colunas) -->
+            <div class="card big-chart-card">
+                <div class="card-header">
+                    <span class="label-mono">TERMÔMETRO DE SENTIMENTO</span>
+                    <i class="fa-solid fa-chart-line icon-secondary"></i>
+                </div>
+                <div class="chart-title">
+                    <h2>Scores LLM</h2>
+                    <span class="badge"><i class="fa-solid fa-arrow-trend-up"></i> tempo real</span>
+                </div>
+                <div class="chart-wrapper large">
+                    <canvas id="sentimentChart"></canvas>
+                </div>
+            </div>
+
+            <!-- CARDS DE MÉTRICAS (Empilhados na direita) -->
+            <div class="metrics-stack">
+                <div class="card metric-card">
+                    <div class="metric-header">
+                        <span class="label-mono">ESTRESSE GEOPOLÍTICO</span>
+                        <i class="fa-solid fa-globe icon-secondary"></i>
+                    </div>
+                    <h3 id="metric-stress">--</h3>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="metric-header">
+                        <span class="label-mono">MAIOR OTIMISMO</span>
+                        <i class="fa-solid fa-wallet icon-secondary"></i>
+                    </div>
+                    <h3 id="metric-top-asset">--</h3>
+                </div>
+
+                <div class="card metric-card highlighted">
+                    <div class="metric-header">
+                        <span class="label-mono">MODO DO MODELO</span>
+                        <i class="fa-solid fa-rocket icon-primary"></i>
+                    </div>
+                    <h3 id="metric-mode" class="text-primary">--</h3>
+                </div>
+            </div>
+
+            <!-- GRÁFICO 2: Markowitz -->
+            <div class="card medium-card">
+                <div class="card-header">
+                    <span class="label-mono">ALOCAÇÃO MARKOWITZ</span>
+                    <i class="fa-solid fa-chart-pie icon-secondary"></i>
+                </div>
+                <div class="chart-wrapper medium">
+                    <canvas id="allocationChart"></canvas>
+                </div>
+                <div class="progress-bar-container">
+                    <span id="alloc-primary-label">Ativo Principal</span>
+                    <span id="alloc-primary-value">--%</span>
+                    <div class="progress-track"><div class="progress-fill" id="alloc-progress"></div></div>
+                </div>
+            </div>
+
+            <!-- CONCLUSÃO TEXTUAL -->
+            <div class="card text-card">
+                <div class="card-header">
+                    <span class="label-mono">CONCLUSÃO DO MODELO</span>
+                    <i class="fa-solid fa-brain icon-secondary"></i>
+                </div>
+                <p class="italic-quote" id="conclusion-quote">
+                    "Aguardando inferência do modelo local Qwen2.5..."
+                </p>
+                <p class="body-text" id="conclusion-body">
+                    Conectando com a API para processar a matriz de covariância e ajustar os retornos esperados.
+                </p>
+                <div class="card-footer">
+                    <span class="label-mono">LLM: QWEN 2.5 (3B)</span>
+                    <a href="#" class="link-btn">VEJA MAIS <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- ALERTAS -->
+            <div class="card alerts-card">
+                <div class="card-header">
+                    <span class="label-mono text-primary">ALERTAS</span>
+                    <i class="fa-solid fa-triangle-exclamation text-primary"></i>
+                </div>
+
+                <div class="alert-box" id="risk-alert-box">
+                    <h4 class="text-primary" id="alert-title">Sincronizando</h4>
+                    <p id="alert-desc">Buscando dados de estresse...</p>
+                    <span class="alert-time">agora mesmo</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

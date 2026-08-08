@@ -1,0 +1,8 @@
+# Ignora arquivos de configuração da IDE
+.idea/
+
+# Ignora o cache do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
